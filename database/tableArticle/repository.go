@@ -2,7 +2,7 @@ package tableArticle
 
 import (
 	"your_project_name/models"
-	"your_project_name/utils/PaginateFunctions"
+	"your_project_name/utils/paginateutils"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -22,7 +22,7 @@ type DatabaseTableArticle interface {
 	ReadLastBy(orderBy string) (models.Article, error)
 	ReadLastWhere(condition string, args ...interface{}) (models.Article, error)
 	ReadLastByWhere(orderBy string, condition string, args ...interface{}) (models.Article, error)
-	ReadWhereByPaginate(opts PaginateFunctions.QueryOptions) (PaginateFunctions.PageResult[models.Article], error)
+	ReadWhereByPaginate(opts paginateutils.QueryOptions) (paginateutils.PageResult[models.Article], error)
 
 	// READ additionally
 	ReadWhereIn(column string, values interface{}) ([]models.Article, error)
@@ -173,8 +173,8 @@ func (r *articleRepository) ReadLastByWhere(orderBy string, condition string, ar
 	return row, err
 }
 
-func (r *articleRepository) ReadWhereByPaginate(opts PaginateFunctions.QueryOptions) (PaginateFunctions.PageResult[models.Article], error) {
-	return PaginateFunctions.GenericPaginate[models.Article](r.db, opts)
+func (r *articleRepository) ReadWhereByPaginate(opts paginateutils.QueryOptions) (paginateutils.PageResult[models.Article], error) {
+	return paginateutils.GenericPaginate[models.Article](r.db, opts)
 }
 
 // ====== READ additionally ======
@@ -244,7 +244,7 @@ func (r *articleRepository) ReadSearchLike(keyword string, cols ...string) ([]mo
 	var rows []models.Article
 	tx := r.db.Model(&models.Article{})
 	if keyword != "" && len(cols) > 0 {
-		tx = tx.Scopes(PaginateFunctions.ScopeSearchLike(keyword, cols...))
+		tx = tx.Scopes(paginateutils.ScopeSearchLike(keyword, cols...))
 	}
 	err := tx.Find(&rows).Error
 
@@ -272,7 +272,7 @@ func (r *articleRepository) ReadSearchLikeLimit(keyword string, limit int, cols 
 	tx := r.db.Model(&models.Article{})
 	if keyword != "" && len(cols) > 0 {
 		tx = tx.Scopes(
-			PaginateFunctions.ScopeSearchLike(keyword, cols...),
+			paginateutils.ScopeSearchLike(keyword, cols...),
 		)
 	}
 	if limit > 0 {
@@ -315,7 +315,7 @@ func (r *articleRepository) ReadSearchLikeLimitWhere(keyword string, limit int, 
 	}
 	if keyword != "" && len(cols) > 0 {
 		tx = tx.Scopes(
-			PaginateFunctions.ScopeSearchLike(keyword, cols...),
+			paginateutils.ScopeSearchLike(keyword, cols...),
 		)
 	}
 	if limit > 0 {

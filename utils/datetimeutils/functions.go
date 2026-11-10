@@ -1,4 +1,4 @@
-package DatetimeFunctions
+package datetimeutils
 
 import (
 	"strings"

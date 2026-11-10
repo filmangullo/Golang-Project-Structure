@@ -2,7 +2,7 @@ package ArticleController
 
 import (
 	articleResource "your_project_name/app/resources/articleResource"
-	"your_project_name/utils/PaginateFunctions"
+	"your_project_name/utils/paginateutils"
 )
 
 /*
@@ -47,14 +47,14 @@ type ListRequest struct {
 }
 
 type ListResponse struct {
-	Results  any                           `json:"results"`
-	Page     int                           `json:"page"`
-	PerPage  int                           `json:"per_page"`
-	Total    int64                         `json:"total"`
-	LastPage int                           `json:"last_page"`
-	HasNext  bool                          `json:"has_next"`
-	HasPrev  bool                          `json:"has_prev"`
-	Labels   []PaginateFunctions.PageLabel `json:"labels"`
+	Results  any                       `json:"results"`
+	Page     int                       `json:"page"`
+	PerPage  int                       `json:"per_page"`
+	Total    int64                     `json:"total"`
+	LastPage int                       `json:"last_page"`
+	HasNext  bool                      `json:"has_next"`
+	HasPrev  bool                      `json:"has_prev"`
+	Labels   []paginateutils.PageLabel `json:"labels"`
 }
 
 /*

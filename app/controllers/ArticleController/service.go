@@ -6,14 +6,14 @@ import (
 	"time"
 	"your_project_name/app/resources/articleResource"
 	"your_project_name/models"
-	"your_project_name/utils/PaginateFunctions"
-	"your_project_name/utils/StringsFunctions"
+	"your_project_name/utils/paginateutils"
+	"your_project_name/utils/stringutils"
 )
 
 func CreateService(input CreateRequest) (*CreateResponse, error) {
 	article := models.Article{
 		Title:       input.Title,
-		Slug:        StringsFunctions.Slug(input.Title, '-'),
+		Slug:        stringutils.Slug(input.Title, '-'),
 		Content:     input.Content,
 		Author:      &input.Author,
 		Category:    &input.Category,
@@ -43,10 +43,10 @@ func ListArticleService(input ListRequest) (*ListResponse, error) {
 	var response ListResponse
 
 	// ambil halaman 1, 10 per page, filter by status
-	page, err := tblArticle.ReadWhereByPaginate(PaginateFunctions.QueryOptions{
+	page, err := tblArticle.ReadWhereByPaginate(paginateutils.QueryOptions{
 		Where:     "is_published = ?",
 		WhereArgs: []any{true},
-		Page:      StringsFunctions.IntCoalescePositive(input.Page, 1),
+		Page:      stringutils.IntCoalescePositive(input.Page, 1),
 		PerPage:   10,
 		Order:     "created_at DESC",
 		Window:    2, // display ±2 numbers from the active page
@@ -96,7 +96,7 @@ func GetArticleService(input GetRequest) (*GetResponse, error) {
 func UpdateArticleService(input UpdateRequest) (*UpdateResponse, error) {
 	article, err := tblArticle.UpdateByID(input.ID, map[string]any{
 		"title":        input.Title,
-		"slug":         StringsFunctions.Slug(input.Title, '-'),
+		"slug":         stringutils.Slug(input.Title, '-'),
 		"content":      input.Content,
 		"author":       input.Author,
 		"category":     input.Category,

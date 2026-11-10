@@ -6,7 +6,7 @@ import (
 	"your_project_name/app/constants"
 	"your_project_name/database"
 	"your_project_name/database/tableArticle"
-	"your_project_name/utils/StringsFunctions"
+	"your_project_name/utils/stringutils"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -115,7 +115,7 @@ func GetExecution(c *gin.Context) {
 	}
 
 	// Parse and validate slug path
-	if !StringsFunctions.IsSlug(c.Param("slug")) {
+	if !stringutils.IsSlug(c.Param("slug")) {
 		errorDetails := gin.H{
 			"Slug": "must be lowercase, digits, and hyphens only",
 		}
@@ -159,7 +159,7 @@ func UpdateExecution(c *gin.Context) {
 	}
 
 	// Parse and validate slug path
-	if !StringsFunctions.IsSlug(c.Param("id")) {
+	if !stringutils.IsSlug(c.Param("id")) {
 		errorDetails := gin.H{
 			"ID": "must be a number and cannot be any other character",
 		}
@@ -203,7 +203,7 @@ func DeleteExecution(c *gin.Context) {
 	}
 
 	// Parse and validate slug path
-	if !StringsFunctions.IsSlug(c.Param("id")) {
+	if !stringutils.IsSlug(c.Param("id")) {
 		errorDetails := gin.H{
 			"ID": "must be a number and cannot be any other character",
 		}

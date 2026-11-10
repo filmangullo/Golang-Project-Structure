@@ -1,4 +1,4 @@
-package PaginateFunctions
+package paginateutils
 
 import (
 	"fmt"
