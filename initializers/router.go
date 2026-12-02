@@ -30,7 +30,7 @@ func Api() *gin.Engine {
 	// Apply CORS middleware
 	router.Use(middleware.AllowCORS())
 	// Set your trusted proxies here
-	trustedProxies := []string{"192.168.0.1", "127.0.0.1", "45.77.173.85"} // Replace with actual proxy IPs
+	trustedProxies := []string{"192.168.0.1", "127.0.0.1", "10.88.10.88"} // Replace with actual proxy IPs
 	if err := router.SetTrustedProxies(trustedProxies); err != nil {
 		panic(err)
 	}
