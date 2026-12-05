@@ -19,6 +19,7 @@ type AppConfig struct {
 	AppName string
 	AppEnv  string
 	AppPort string
+	AppUrl  string
 }
 
 func App() (AppConfig, error) {
@@ -32,6 +33,7 @@ func App() (AppConfig, error) {
 		AppName: environment("APP_NAME", "Golang Project"),
 		AppEnv:  environment("APP_ENV", "development"),
 		AppPort: environment("APP_PORT", "8000"),
+		AppUrl:  environment("APP_URL", "http://localhost"),
 	}
 
 	return config, nil
